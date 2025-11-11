@@ -1,8 +1,8 @@
-# FedDRAGON BERT Base Mixed-domain Centralized Algorithm
+# FedDRAGON RoBERTa Large Domain-specific Centralized Algorithm
 
-Adaptation of the updated [DRAGON baseline](https://github.com/ntnu-mr-cancer/dragon_baseline) (version `0.4.6`), with pretrained foundational model `joeranbosma/dragon-bert-base-mixed-domain`.
+Adaptation of the updated [DRAGON baseline](https://github.com/ntnu-mr-cancer/dragon_baseline) (version `0.4.6`), with pretrained foundational model `joeranbosma/dragon-roberta-large-domain-specific`.
 
-For details on the pretrained foundational model, check out HuggingFace: [huggingface.co/joeranbosma/dragon-bert-base-mixed-domain](https://huggingface.co/joeranbosma/dragon-bert-base-mixed-domain).
+For details on the pretrained foundational model, check out HuggingFace: [huggingface.co/joeranbosma/joeranbosma/dragon-roberta-large-domain-specific](https://huggingface.co/joeranbosma/dragon-roberta-large-domain-specific).
 
 The following adaptations were made to the DRAGON baseline:
 
@@ -15,8 +15,7 @@ class DragonSubmission(DragonBaseline):
         Note: when changing the model, update the Dockerfile to pre-download that model.
         """
         super().__init__(**kwargs)
-        # self.model_name_or_path = "joeranbosma/dragon-roberta-large-domain-specific"
-        self.model_name_or_path = "joeranbosma/dragon-bert-base-mixed-domain"
+        self.model_name_or_path = "joeranbosma/dragon-roberta-large-domain-specific"
         self.per_device_train_batch_size = 8
         self.gradient_accumulation_steps = 1
         self.gradient_checkpointing = False
@@ -47,7 +46,7 @@ class DragonSubmission(DragonBaseline):
 Additionally an early stopping callback was added to the trainer to further reduce unnecessary training time. The following parameters were used for the early stopping
 ```python
 from transformers import EarlyStoppingCallback
-EarlyStoppingCallback(early_stopping_patience=3, early_stopping_threshold=0.01)
+EarlyStoppingCallback(early_stopping_patience=5, early_stopping_threshold=0.005)
 ```
 
 See [process.py](process.py) for implementation details.

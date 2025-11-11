@@ -11,14 +11,14 @@ class DragonSubmission(DragonBaseline):
         Note: when changing the model, update the Dockerfile to pre-download that model.
         """
         super().__init__(**kwargs)
-        # self.model_name_or_path = "joeranbosma/dragon-roberta-large-domain-specific"
-        self.model_name_or_path = "joeranbosma/dragon-bert-base-mixed-domain"
+        self.model_name_or_path = "joeranbosma/dragon-roberta-large-domain-specific"
+        # self.model_name_or_path = "joeranbosma/dragon-bert-base-mixed-domain"
         self.per_device_train_batch_size = 8
         self.gradient_accumulation_steps = 1
         self.gradient_checkpointing = False
         self.max_seq_length = 512
         self.learning_rate = 1e-05
-        self.num_train_epochs = 15
+        self.num_train_epochs = 20
 
         self.model_kwargs.update({
              "lr_scheduler_type": "constant",
@@ -39,7 +39,6 @@ class DragonSubmission(DragonBaseline):
              "greater_is_better": True,
 
          })
-        # self.update_default_training_settings(self.model_kwargs)
 
     def custom_text_cleaning(self, text: Union[str, List[str]]) -> Union[str, List[str]]:
         """
@@ -75,7 +74,7 @@ class DragonSubmission(DragonBaseline):
 if __name__ == "__main__":
     mdl = DragonSubmission()
     mdl.setup()
-    mdl.trainer.add_callback(EarlyStoppingCallback(early_stopping_patience=3, early_stopping_threshold=0.01))
+    mdl.trainer.add_callback(EarlyStoppingCallback(early_stopping_patience=5, early_stopping_threshold=0.005))
     mdl.train()
     predictions = mdl.predict(df=mdl.df_test)
     mdl.save(predictions)
