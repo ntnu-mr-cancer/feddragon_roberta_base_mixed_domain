@@ -21,12 +21,10 @@ class DragonSubmission(DragonBaseline):
         self.gradient_checkpointing = False
         self.max_seq_length = 512
         self.learning_rate = 1e-05
-        self.num_train_epochs = 15
+        self.num_train_epochs = 20
 
         self.model_kwargs.update({
-             "lr_scheduler_type": "constant",
              "save_total_limit": 1,
-             "warmup_ratio": 0,
 
              # precision/math
              "optim": "adamw_torch_fused",

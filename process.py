@@ -21,9 +21,7 @@ class DragonSubmission(DragonBaseline):
         self.num_train_epochs = 20
 
         self.model_kwargs.update({
-             "lr_scheduler_type": "constant",
              "save_total_limit": 1,
-             "warmup_ratio": 0,
 
              # precision/math
              "optim": "adamw_torch_fused",
